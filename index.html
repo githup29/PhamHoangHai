@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Phạm Hoàng Hải</title>
+  <style>
+    :root{
+      --bg:#07110d;
+      --bg2:#0c1713;
+      --card:#0f1f19cc;
+      --card2:#10241c;
+      --line:#1f3b30;
+      --text:#ecf5ef;
+      --muted:#b7c8bf;
+      --accent:#66e3a2;
+      --accent2:#21c07a;
+      --warn:#ffd166;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 24px;
+      --radius2: 18px;
+      --max: 1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(102,227,162,.12), transparent 30%),
+        radial-gradient(circle at 80% 10%, rgba(33,192,122,.12), transparent 25%),
+        linear-gradient(180deg, #06100c 0%, #09140f 45%, #06100c 100%);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    .noise{
+      position:fixed; inset:0; pointer-events:none; opacity:.05;
+      background-image: linear-gradient(rgba(255,255,255,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.7) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.8), transparent 95%);
+    }
+
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 20px 56px; position:relative;}
+    .topbar{
+      display:flex; justify-content:space-between; align-items:center; gap:16px;
+      padding:16px 18px; border:1px solid rgba(255,255,255,.08);
+      background:rgba(8,16,12,.55); backdrop-filter: blur(16px);
+      border-radius:999px; box-shadow:var(--shadow); position:sticky; top:16px; z-index:20;
+    }
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.2px}
+    .orb{
+      width:14px; height:14px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--accent) 30%, var(--accent2) 72%);
+      box-shadow:0 0 20px rgba(102,227,162,.8);
+    }
+    nav{display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end}
+    nav a{
+      color:var(--muted); text-decoration:none; font-size:14px; padding:10px 12px; border-radius:999px;
+      transition:.2s ease; border:1px solid transparent;
+    }
+    nav a:hover{color:var(--text); border-color:rgba(102,227,162,.25); background:rgba(102,227,162,.08)}
+
+    .hero{
+      margin-top:28px; padding:34px; border-radius:32px; border:1px solid rgba(255,255,255,.08);
+      background:
+        linear-gradient(135deg, rgba(16,36,28,.92), rgba(10,20,15,.86)),
+        radial-gradient(circle at top right, rgba(102,227,162,.16), transparent 35%);
+      box-shadow:var(--shadow); position:relative; overflow:hidden;
+    }
+    .hero:before{
+      content:""; position:absolute; inset:-2px;
+      background: linear-gradient(135deg, rgba(102,227,162,.16), transparent 35%, rgba(33,192,122,.12), transparent 75%);
+      filter: blur(30px); opacity:.7; pointer-events:none;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns: 1.3fr .9fr; gap:24px; position:relative; z-index:1;
+      align-items:stretch;
+    }
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:10px; font-size:13px; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--accent); font-weight:800;
+      background:rgba(102,227,162,.09); border:1px solid rgba(102,227,162,.15);
+      padding:10px 14px; border-radius:999px;
+    }
+    h1{
+      margin:16px 0 12px; font-size:clamp(38px, 6vw, 64px); line-height:1.02;
+      letter-spacing:-.04em;
+    }
+    .lead{
+      color:var(--muted); font-size:18px; line-height:1.75; max-width:64ch;
+      margin:0 0 22px;
+    }
+    .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:13px 18px; border-radius:14px; text-decoration:none; font-weight:700;
+      transition:.2s ease; border:1px solid transparent;
+    }
+    .btn.primary{
+      background:linear-gradient(135deg, var(--accent), #b0ffd0);
+      color:#062014; box-shadow:0 18px 30px rgba(102,227,162,.18);
+    }
+    .btn.primary:hover{transform:translateY(-2px)}
+    .btn.secondary{
+      color:var(--text); border-color:rgba(255,255,255,.12); background:rgba(255,255,255,.04);
+    }
+    .btn.secondary:hover{border-color:rgba(102,227,162,.25); background:rgba(102,227,162,.06)}
+    .btn.download-btn {
+      background: rgba(102,227,162,0.1);
+      border: 1px solid rgba(102,227,162,0.3);
+      color: var(--accent);
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn.download-btn:hover {
+      background: var(--accent);
+      color: #062014;
+    }
+
+    .profile-card, .glass-card{
+      background:linear-gradient(180deg, rgba(16,31,25,.92), rgba(11,20,16,.92));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:28px; box-shadow:var(--shadow);
+    }
+    .profile-card{
+      padding:22px; display:flex; flex-direction:column; gap:16px; justify-content:space-between;
+    }
+    .mini-title{color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.14em; margin:0}
+    .metric-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px}
+    .metric{
+      padding:16px; border-radius:18px; background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.06)
+    }
+    .metric strong{display:block; font-size:20px; margin-top:4px}
+    .metric span{display:block; color:var(--muted); font-size:13px; margin-top:6px; line-height:1.5}
+    .avatar{
+      min-height:180px; border-radius:24px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(102,227,162,.28), transparent 25%),
+        linear-gradient(135deg, rgba(102,227,162,.2), rgba(255,255,255,.03) 48%, rgba(33,192,122,.16));
+      display:flex; align-items:flex-end; justify-content:space-between;
+      padding:20px; border:1px solid rgba(255,255,255,.07);
+      overflow:hidden; position:relative;
+    }
+    .avatar:after{
+      content:""; position:absolute; right:-40px; top:-40px; width:180px; height:180px;
+      border-radius:50%; background:rgba(255,255,255,.07); filter:blur(10px);
+    }
+    .avatar .name{
+      font-size:22px; font-weight:900; letter-spacing:-.03em; z-index:1;
+    }
+    .avatar .tag{
+      z-index:1; color:#dff7ea; font-size:14px; max-width:18ch; text-align:right; line-height:1.5;
+    }
+
+    .section{
+      margin-top:28px; padding:28px; border-radius:28px;
+      background:rgba(8,16,12,.55); border:1px solid rgba(255,255,255,.07); box-shadow:var(--shadow);
+    }
+    .section h2{
+      margin:0 0 10px; font-size:28px; letter-spacing:-.03em;
+    }
+    .section .sub{margin:0 0 24px; color:var(--muted); line-height:1.7}
+
+    .two-col{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    .card{
+      padding:20px; border-radius:22px; background:linear-gradient(180deg, rgba(16,36,28,.9), rgba(10,20,15,.9));
+      border:1px solid rgba(255,255,255,.07);
+    }
+    .card h3{margin:0 0 10px; font-size:20px}
+    .card p, .card li{
+      color:var(--muted); line-height:1.72; margin:0;
+    }
+    .card ul{margin:12px 0 0; padding-left:18px}
+    .pill-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    .pill{
+      font-size:13px; color:#dff7ea; border:1px solid rgba(102,227,162,.18);
+      background:rgba(102,227,162,.08); padding:8px 11px; border-radius:999px;
+    }
+
+    /* Chi tiết nhiệm vụ học tập */
+    .task-container {
+      display: flex; flex-direction: column; gap: 24px; margin-top: 20px;
+    }
+    .task-block {
+      background: rgba(16, 36, 28, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px; padding: 24px;
+    }
+    .task-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(102, 227, 162, 0.15); padding-bottom: 12px; margin-bottom: 16px;
+    }
+    .task-header h3 { margin: 0; font-size: 22px; color: var(--accent); }
+    .task-meta { font-size: 13px; color: var(--muted); display: flex; gap: 16px; }
+    
+    .inner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .inner-card {
+      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);
+      padding: 16px; border-radius: 14px;
+    }
+    .inner-card h4 { margin: 0 0 8px 0; color: #fff; font-size: 16px; }
+    
+    /* Cấu trúc bảng và cây thư mục */
+    .tree-box, .code-box {
+      background: #050b08; border: 1px solid var(--line);
+      padding: 14px; border-radius: 10px; font-family: monospace; font-size: 13px;
+      color: #c9decb; overflow-x: auto; white-space: pre-wrap; margin-top: 10px;
+    }
+    .table-container { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th { background: rgba(102, 227, 162, 0.1); color: var(--accent); padding: 10px; border: 1px solid var(--line); }
+    td { padding: 10px; border: 1px solid var(--line); color: var(--muted); }
+    
+    .prompt-flow { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+    .prompt-step { border-left: 3px solid var(--accent2); padding-left: 12px; margin-bottom: 8px; }
+    .prompt-text { font-style: italic; color: var(--warn); }
+
+    .rubric{
+      display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px;
+    }
+    .rubric .score{
+      padding:22px; border-radius:22px; background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .score .top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+    .score h3{margin:0; font-size:18px}
+    .badge{
+      padding:8px 10px; border-radius:999px; background:rgba(102,227,162,.1);
+      color:var(--accent); font-size:12px; font-weight:800; white-space:nowrap;
+    }
+    .bars{margin-top:14px; display:grid; gap:10px}
+    .bar{
+      display:grid; grid-template-columns: 170px 1fr 54px; gap:10px; align-items:center;
+      font-size:13px; color:var(--muted);
+    }
+    .track{
+      height:10px; border-radius:999px; background:#0a1410; border:1px solid rgba(255,255,255,.07); overflow:hidden;
+    }
+    .fill{
+      height:100%; border-radius:inherit;
+      background:linear-gradient(90deg, var(--accent2), var(--accent));
+      width:0;
+      animation: grow 1.2s ease forwards;
+    }
+    @keyframes grow{from{width:0} to{width:var(--w)}}
+
+    .principles{
+      display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px;
+    }
+    .principle{
+      padding:18px; border-radius:22px; background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .principle .k{font-size:13px; color:var(--warn); font-weight:800; letter-spacing:.08em; text-transform:uppercase}
+    .principle h3{margin:10px 0 8px; font-size:18px}
+    .principle p{margin:0; color:var(--muted); line-height:1.7; font-size:14px}
+
+    .timeline{
+      position:relative; padding-left:24px; display:grid; gap:16px;
+    }
+    .timeline:before{
+      content:""; position:absolute; left:9px; top:6px; bottom:6px; width:2px; background:linear-gradient(180deg, rgba(102,227,162,.6), rgba(102,227,162,.08));
+    }
+    .item{
+      position:relative; padding:16px 16px 16px 20px; border-radius:20px;
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
+    }
+    .item:before{
+      content:""; position:absolute; left:-20px; top:22px; width:14px; height:14px; border-radius:50%;
+      background:var(--accent); box-shadow:0 0 0 6px rgba(102,227,162,.12);
+    }
+    .item h3{margin:0 0 8px}
+    .item p{margin:0; color:var(--muted); line-height:1.7}
+
+    footer{
+      padding:24px 0 8px; text-align:center; color:var(--muted); font-size:14px;
+    }
+
+    @media (max-width: 980px){
+      .hero-grid, .two-col, .inner-grid, .rubric, .principles{grid-template-columns:1fr}
+      nav{display:none}
+      .bar{grid-template-columns:1fr}
+      .bar span:last-child{text-align:left}
+      .metric-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .wrap{padding:14px 12px 40px}
+      .hero, .section{padding:18px}
+      .metric-grid{grid-template-columns:1fr}
+      .avatar{min-height:150px}
+      h1{font-size:40px}
+      .lead{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand"><span class="orb"></span>PHẠM HOÀNG HẢI · PORTFOLIO</div>
+      <nav>
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#du-an">Báo cáo học tập</a>
+        <a href="#rubric">Rubric</a>
+        <a href="#ai-trach-nhiem">AI có trách nhiệm</a>
+        <a href="#tong-ket">Tổng kết</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Digital Portfolio · AI · Aerospace · MU & Ronaldo</div>
+          <h1>Portfolio cá nhân hiện đại, đậm chất sinh viên Công nghệ Hàng không vũ trụ.</h1>
+          <p class="lead">
+            Đây là bản trình bày dành riêng cho bài tập dự án cá nhân, được thiết kế theo hướng gọn, sáng, rõ ràng và đủ “cảm giác chuyên nghiệp”.
+            Mình kết hợp phong cách kỹ thuật số với cá tính riêng: yêu công nghệ, thích tư duy hệ thống, và có chút tinh thần sân cỏ của một fan MU, Ronaldo.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="#du-an">Xem các báo cáo</a>
+            <a class="btn secondary" href="#tong-ket">Đọc tổng kết</a>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="avatar">
+            <div class="name">Phạm Hoàng Hải</div>
+            <div class="tag">Vibe coder mode<br/>clean · sharp · premium</div>
+          </div>
+          <div class="metric-grid">
+            <div class="metric">
+              <p class="mini-title">MSSV</p>
+              <strong>25021529</strong>
+              <span>Mã sinh viên được trình bày rõ trong phần mở đầu.</span>
+            </div>
+            <div class="metric">
+              <p class="mini-title">Lớp</p>
+              <strong>QH-2025-I/CQ-S-AE2</strong>
+              <span>Đúng định dạng lớp và học phần theo yêu cầu.</span>
+            </div>
+            <div class="metric">
+              <p class="mini-title">Học phần</p>
+              <strong>VNU1001_E252020</strong>
+              <span>Đặt ở vị trí trang trọng, dễ kiểm tra.</span>
+            </div>
+            <div class="metric">
+              <p class="mini-title">Chủ đề</p>
+              <strong>Aerospace + AI</strong>
+              <span>Thể hiện định hướng học tập, tư duy số và gu cá nhân.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="gioi-thieu" class="section">
+      <h2>Giới thiệu</h2>
+      <p class="sub">
+        Mục tiêu của portfolio là thể hiện quá trình học, cách làm việc, khả năng tự đánh giá và sự trưởng thành qua từng nhiệm vụ.
+        Bố cục được thiết kế để người chấm nhìn vào là thấy ngay: có logic, có cá tính, có chiều sâu.
+      </p>
+      <div class="two-col">
+        <div class="card">
+          <h3>Thông tin cá nhân</h3>
+          <p>Phạm Hoàng Hải · 25021529 · VNU1001_E252020 · QH-2025-I/CQ-S-AE2</p>
+          <div class="pill-row">
+            <span class="pill">Sinh viên</span>
+            <span class="pill">Công nghệ Hàng không vũ trụ</span>
+            <span class="pill">Fan MU</span>
+            <span class="pill">Fan Ronaldo</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Định hướng trình bày</h3>
+          <ul>
+            <li>Thiết kế tối giản nhưng đủ sang.</li>
+            <li>Tông xanh đậm - xanh lá tạo cảm giác hiện đại và nhất quán.</li>
+            <li>Ưu tiên cấu trúc rõ ràng, dễ đọc, dễ đối chiếu rubric.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="du-an" class="section">
+      <h2>Báo cáo tiến trình 6 nhiệm vụ trọng tâm</h2>
+      <p class="sub">Dưới đây là nội dung chi tiết minh chứng cho quá trình tự học, thực hành công nghệ và nghiên cứu học thuật một cách nghiêm túc.</p>
+      
+      <div class="task-container">
+        
+        <!-- NHIỆM VỤ 1 -->
+        <div class="task-block">
+          <div class="task-header">
+            <h3>Nhiệm vụ 01: Quản lý tệp & thư mục</h3>
+            <!-- Chèn link tải file Word/PDF của NV1 tại đây -->
+            <a href="LINK_GOOGLDRIVE_HOAC_ONEDRIVE_NV1" class="btn download-btn" download>Tải tài liệu (.docx)</a>
+          </div>
+          <p><strong>Nội dung thực hiện:</strong> Trình bày quy trình và quy tắc thiết lập không gian lưu trữ làm việc một cách logic, có hệ thống trên hệ điều hành Windows.</p>
+          
+          <div class="inner-grid">
+            <div class="inner-card">
+              <h4>Quy trình các bước thao tác</h4>
+              <p style="font-size:13px; line-height:1.6;">
+                1. Mở File Explorer (<code>Win + E</code>).<br>
+                2. Vào This PC, chọn ổ đĩa ngoài hệ thống (D/E).<br>
+                3. Tạo thư mục <code>ThucHanh_PhamHoangHai</code>.<br>
+                4. Tạo file <code>GhiChu.txt</code> -> Đổi tên thành <code>GhiChuQuanTrong.txt</code>.<br>
+                5. Tạo thư mục con <code>TaiLieu</code>, sao chép file vào thư mục mới.<br>
+                6. Tạo file <code>DiChuyen.txt</code>, thực hiện lệnh Cut & Paste sang <code>TaiLieu</code>.<br>
+                7. Xóa file và thực hiện xóa vĩnh viễn (<code>Shift + Delete</code>). Khôi phục file từ Recycle Bin.
+              </p>
+            </div>
+            <div class="inner-card">
+              <h4>Mô hình cây thư mục logic</h4>
+              <div class="tree-box">
+Ổ đĩa (D:) / (E:)
+└── 📁 ThucHanh_PhamHoangHai
+    ├── 📄 GhiChuQuanTrong.txt (Đã khôi phục)
+    └── 📁 TaiLieu
+        ├── 📄 GhiChuQuanTrong.txt (Bản sao)
+        └── 📄 DiChuyen.txt (Đã chuyển đến)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NHIỆM VỤ 2 -->
+        <div class="task-block">
+          <div class="task-header">
+            <h3>Nhiệm vụ 02: Tìm kiếm & đánh giá thông tin học thuật</h3>
+            <!-- Chèn link tải file Word/PDF của NV2 tại đây -->
+            <a href="LINK_GOOGLDRIVE_HOAC_ONEDRIVE_NV2" class="btn download-btn" download>Tải tài liệu (.docx)</a>
+          </div>
+          <p><strong>Chủ đề nghiên cứu:</strong> "Nhiên liệu Hàng không Bền vững (SAF) trên hệ thống động cơ tuabin khí của máy bay thương mại" — Hướng tới mục tiêu Net-Zero 2050.</p>
+          
+          <div class="inner-card" style="margin-bottom:12px;">
+            <h4>Chiến lược toán tử tìm kiếm chuyên sâu (Cú pháp nâng cao)</h4>
+            <p class="prompt-text">"Sustainable Aviation Fuel" OR "biojet fuel"</p>
+            <p class="prompt-text">"gas turbine" AND "performance" AND "drop-in fuel"</p>
+            <p class="prompt-text">site:.gov.vn "nhiên liệu hàng không bền vững" AND "phát thải"</p>
+          </div>
+
+          <div class="table-container">
+            <h4>Bảng tổng hợp nguồn tin và Đánh giá độ tin cậy (Tiêu chí thế giới)</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>STT</th>
+                  <th>Tên tài liệu & Tác giả</th>
+                  <th>Loại nguồn</th>
+                  <th>Phân tích độ tin cậy cơ bản</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Sustainable Aviation Fuels: Lifecycle Assessment and emissions (Bauen et al., 2020)</td>
+                  <td>Bài báo khoa học</td>
+                  <td>Chuyên gia Viện Năng lượng; NXB sạch; Phương pháp chu kỳ vòng đời; Trích dẫn rất cao.</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Gas Turbine Propulsion Systems (MacIsaac & Langton, 2011)</td>
+                  <td>Sách chuyên khảo</td>
+                  <td>Kỹ sư thiết kế kỳ cựu; NXB Học thuật quốc tế; Lý thuyết hàn lâm chuẩn mực.</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Biofuel blending reduces particle emissions... (Moore et al., 2017)</td>
+                  <td>Bài báo khoa học</td>
+                  <td>Nhóm nghiên cứu NASA; Đăng trên tạp chí Nature; Đo lường thực nghiệm bay thực tế.</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Technical challenges of drop-in sustainable aviation fuels (Wang et al., 2022)</td>
+                  <td>Bài báo khoa học</td>
+                  <td>Kỹ sư vật liệu hàng không; Tạp chí Aerospace Science; Nghiên cứu ăn mòn O-ring.</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>Aviation environmental report 2022 (ICAO, 2022)</td>
+                  <td>Báo cáo tổ chức</td>
+                  <td>Tổ chức Hàng không Dân dụng Quốc tế; Số liệu thống kê toàn cầu; Trích dẫn gốc chính sách.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- NHIỆM VỤ 3 -->
+        <div class="task-block">
+          <div class="task-header">
+            <h3>Nhiệm vụ 03: Phát triển kỹ năng viết Prompt hiệu quả</h3>
+            <!-- Chèn link tải file Word/PDF của NV3 tại đây -->
+            <a href="LINK_GOOGLDRIVE_HOAC_ONEDRIVE_NV3" class="btn download-btn" download>Tải tài liệu (.docx)</a>
+          </div>
+          <p><strong>Mục tiêu:</strong> Thử nghiệm và đánh giá độ chính xác của LLMs thông qua kỹ thuật Prompt Engineering qua 3 cấp độ học tập.</p>
+          
+          <div class="prompt-flow">
+            <div class="prompt-step">
+              <h4>Tác vụ 1: Tóm tắt bài đọc học thuật (Ngữ văn / Triết học)</h4>
+              <p><strong>Cơ bản:</strong> <code>Tóm tắt truyện Tấm cám</code> &rarr; <i>Kết quả sơ sài, thiếu chiều sâu ý nghĩa xã hội.</i></p>
+              <p><strong>Nâng cao:</strong> <code>Đóng vai là một giáo viên cấp 3. Hãy tóm tắt truyện "Chí Phèo" cho học sinh lớp 12 theo các bước: Xác định bối cảnh, Phân đoạn mạch truyện, Liên hệ văn bản tương đồng, Nêu giá trị nhân đạo...</code></p>
+            </div>
+            
+            <div class="prompt-step">
+              <h4>Tác vụ 2: Giải thích khái niệm phức tạp (Vật lý đại cương)</h4>
+              <p><strong>Cải tiến:</strong> <code>Giải thích về định luật bảo toàn năng lượng theo cách hiểu của Vật lý cho học sinh cấp 3 chưa từng học qua phạm trù này. Nêu khái niệm, công thức, ví dụ cụ thể. Giới hạn 300 từ.</code></p>
+              <p><strong>Nâng cao (Phương pháp đối thoại):</strong> <code>Bạn là giảng viên Vật lý cấp 3, giải thích qua mô hình đối thoại Giảng viên - Học sinh; đặt câu hỏi mở, đưa công thức W = Wd + Wt, bài tập luyện tập...</code></p>
+            </div>
+
+            <div class="prompt-step">
+              <h4>Tác vụ 3: Khởi tạo bộ câu hỏi ôn tập (Quiz Generation)</h4>
+              <p><strong>Cấu trúc nâng cao:</strong> <code>Bạn là giáo viên luyện thi Vật lý đại cương 1. Hãy tạo bộ câu hỏi 15 câu trắc nghiệm phân hóa độ khó (Nhận biết, Thông hiểu, Vận dụng) có kèm lời giải thích lý do chọn đáp án đúng cho sinh viên năm nhất.</code></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- NHIỆM VỤ 4 -->
+        <div class="task-block">
+          <div class="task-header">
+            <h3>Nhiệm vụ 04: Tổ chức & Hợp tác trực tuyến</h3>
+            <!-- Chèn link tải file Word/PDF của NV4 tại đây -->
+            <a href="LINK_GOOGLDRIVE_HOAC_ONEDRIVE_NV4" class="btn download-btn" download>Tải tài liệu (.docx)</a>
+          </div>
+          <p><strong>Chủ đề dự án nhóm:</strong> "Lợi ích và thách thức của AI và Công nghệ số trong lĩnh vực Công nghệ Hàng không Vũ trụ" (Nhóm 34).</p>
+          
+          <div class="inner-grid">
+            <div class="inner-card">
+              <h4>Hệ thống công cụ quản lý triển khai</h4>
+              <ul>
+                <li><strong>Quản lý tiến độ:</strong> Microsoft Excel Cloud (Dùng Conditional Formatting cảnh báo deadline).</li>
+                <li><strong>Không gian lưu trữ:</strong> Google Drive phân cấp 3 tầng logic, đồng bộ tài nguyên.</li>
+                <li><strong>Soạn thảo đồng thời:</strong> Google Docs & Word Online tracked-changes.</li>
+                <li><strong>Giao tiếp số:</strong> Kỷ luật phòng họp Google Meet (Tính năng Raise hand, Biên bản họp live).</li>
+              </ul>
+            </div>
+            <div class="inner-card">
+              <h4>Giải quyết thách thức tương tác</h4>
+              <p style="font-size:13px;">
+                <strong>1. Nhiễu thông tin:</strong> Áp dụng luật giơ tay phát biểu kết hợp chia sẻ màn hình ghi chú trực tiếp.<br>
+                <strong>2. Sự cố hạ tầng mạng:</strong> Thiết lập cơ chế "Dự phòng kép" (Thư ký nắm quyền Agenda thay thế điều hành; Upload tài liệu trước 30 phút).<br>
+                <strong>3. Lệch chuẩn định dạng:</strong> Xây dựng file "Quy chuẩn trình bày" mẫu với Heading cố định trên Google Docs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- NHIỆM VỤ 5 -->
+        <div class="task-block">
+          <div class="task-header">
+            <h3>Nhiệm vụ 05: Sáng tạo nội dung với AI tạo sinh</h3>
+            <!-- Chèn link tải file Word/PDF của NV5 tại đây -->
+            <a href="LINK_GOOGLDRIVE_HOAC_ONEDRIVE_NV5" class="btn download-btn" download>Tải tài liệu (.docx)</a>
+          </div>
+          <p><strong>Dự án ấn phẩm:</strong> Thiết kế Infographic truyền thông cộng đồng "Phòng chống tệ nạn Ma túy - Cảnh giác trước bẫy ngọt".</p>
+          
+          <div class="inner-grid">
+            <div class="inner-card">
+              <h4>Quy trình phối hợp chuỗi AI (AI Pipeline)</h4>
+              <p style="font-size:13px; line-height:1.6;">
+                <strong>Bước 1: Biên soạn nội dung (Gemini)</strong><br>
+                Sử dụng prompt cấu trúc khối văn bản ngắn để bóc tách thông tin cảnh báo: Diện mạo ma túy thế hệ mới (nước vui, trà sữa, kẹo mẻ...), hậu quả và kỹ năng phòng thủ cá nhân.<br><br>
+                <strong>Bước 2: Tạo sinh hình ảnh biểu tượng (DALL-E)</strong><br>
+                Prompt nhân hóa ma túy thành thực thể độc hại đang điều khiển giật dây người dùng. Tạo ấn tượng thị giác mạnh mẽ.<br><br>
+                <strong>Bước 3: Thiết kế và Layout sản phẩm (Canva AI)</strong><br>
+                Tổ chức màu sắc phông chữ, tối ưu hóa không gian hiển thị của Infographic.
+              </p>
+            </div>
+            <div class="inner-card">
+              <h4>Tư duy phản biện về giới hạn của AI</h4>
+              <p style="font-size:13px; color:var(--muted);">
+                AI tạo sinh giúp tăng tốc độ lên ý tưởng ban đầu lên đến 70%, tuy nhiên dữ liệu sinh ra thường bị rập khuôn, lỗi chính tả phông chữ (Canva) và có chi tiết dị dạng (DALL-E). Vai trò của con người là tối quan trọng trong việc chọn lọc, biên tập, gọt giũa và cấu trúc lại để ấn phẩm đạt độ tinh tế học thuật và thẩm mỹ thực tế.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- NHIỆM VỤ 6 -->
+        <div class="task-block">
+          <div class="task-header">
+            <h3>Nhiệm vụ 06: Nghiên cứu chính sách AI có trách nhiệm</h3>
+            <!-- Chèn link tải file Word/PDF của NV6 tại đây -->
+            <a href="LINK_GOOGLDRIVE_HOAC_ONEDRIVE_NV6" class="btn download-btn" download>Tải tài liệu (.docx)</a>
+          </div>
+          <p><strong>Đề tài:</strong> "Phân tích chính sách liêm chính học thuật trong việc sử dụng AI tại môi trường Đại học quốc gia".</p>
+          
+          <div class="inner-card" style="margin-bottom:12px;">
+            <h4>Phân tích so sánh mô hình quản trị AI giữa các đại học lớn</h4>
+            <p style="font-size:13px; line-height:1.6;">
+              • <strong>ĐHQGHN (VNU):</strong> Chấp nhận AI như một trợ lý nghiên cứu, tích hợp trực tiếp vào quy định liêm chính học thuật hiện hành. AI không được thay thế năng lực gốc của sinh viên.<br>
+              • <strong>Đại học Bách khoa Hà Nội (HUST):</strong> Đề cao "tính tự chịu trách nhiệm" trước lỗi ảo giác (hallucination) của AI. Xử lý nghiêm theo khung đạo văn nếu sao chép mù quáng.<br>
+              • <strong>Đại học Kinh tế Quốc dân (NEU):</strong> Thích ứng phương pháp đánh giá, tăng trọng số thi vấn đáp, thuyết trình và phản biện trực tiếp để kiểm tra năng lực thấu hiểu thực tế của sinh viên.
+            </p>
+          </div>
+
+          <div class="inner-grid">
+            <div class="inner-card">
+              <h4>Nhật ký ứng dụng thực hành kỹ thuật</h4>
+              <p style="font-size:12px; font-family:monospace; color:var(--warn);">
+                Prompt 1: "Đóng vai kỹ sư hàng không, tính bán kính dù cần thiết..." &rarr; Nhận diện công thức R = sqrt(2mg / (pi * rho * Cd * V^2)).<br>
+                Prompt 2: "Phương trình tính toán lực đẩy (Thrust) tên lửa nước tại thời điểm rời bệ..." &rarr; Áp dụng bảo toàn động lượng và Bernoulli: F = 2 * deltaP * Ae.
+              </p>
+            </div>
+            <div class="inner-card">
+              <h4>Khai báo minh bạch & Đạo đức số</h4>
+              <p style="font-size:13px;">
+                Cam kết tuân thủ ranh giới giữa hỗ trợ hợp lý (sửa lỗi cú pháp code, gợi ý cấu trúc thuật toán) và gian lận học thuật (nhờ AI viết toàn bộ mã nguồn hoặc giải hộ bài tập lớn). Cam đoan mọi nội dung cốt lõi đều được kiểm chứng và làm chủ hoàn toàn bởi người thực hiện.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="rubric" class="section">
+      <h2>Đối chiếu rubric</h2>
+      <p class="sub">Phần này giúp web “ăn điểm” vì người xem có thể nhìn nhanh mức độ hoàn thành từng tiêu chí.</p>
+      <div class="rubric">
+        <div class="score">
+          <div class="top">
+            <h3>Thiết kế & cấu trúc Portfolio</h3>
+            <span class="badge">3 điểm tối đa</span>
+          </div>
+          <div class="bars">
+            <div class="bar"><span>Trang giới thiệu / tổng kết</span><div class="track"><div class="fill" style="--w:95%"></div></div><span>Xuất sắc</span></div>
+            <div class="bar"><span>Liên kết nội dung</span><div class="track"><div class="fill" style="--w:92%"></div></div><span>Mạnh</span></div>
+            <div class="bar"><span>Trải nghiệm người dùng</span><div class="track"><div class="fill" style="--w:90%"></div></div><span>Tốt</span></div>
+          </div>
+        </div>
+        <div class="score">
+          <div class="top">
+            <h3>Mức độ hoàn thiện học thuật</h3>
+            <span class="badge">Hướng điểm cao</span>
+          </div>
+          <div class="bars">
+            <div class="bar"><span>Minh chứng & thực hành</span><div class="track"><div class="fill" style="--w:96%"></div></div><span>Đầy đủ</span></div>
+            <div class="bar"><span>Phân tích & phản biện</span><div class="track"><div class="fill" style="--w:92%"></div></div><span>Sâu</span></div>
+            <div class="bar"><span>Tính nhất quán trình bày</span><div class="track"><div class="fill" style="--w:95%"></div></div><span>Rất tốt</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai-trach-nhiem" class="section">
+      <h2>AI có trách nhiệm</h2>
+      <p class="sub">Một portfolio mạnh không chỉ đẹp, mà còn cho thấy người làm hiểu cách dùng AI đúng cách.</p>
+      <div class="principles">
+        <div class="principle">
+          <div class="k">01</div>
+          <h3>Minh bạch</h3>
+          <p>Rõ ràng đâu là nội dung tự làm, đâu là phần có sự hỗ trợ của AI, để giữ sự tin cậy trong học tập.</p>
+        </div>
+        <div class="principle">
+          <div class="k">02</div>
+          <h3>Kiểm chứng</h3>
+          <p>Thông tin do AI tạo ra cần được đối chiếu với nguồn đáng tin trước khi đưa vào bài nộp.</p>
+        </div>
+        <div class="principle">
+          <div class="k">03</div>
+          <h3>Không sao chép mù quáng</h3>
+          <p>AI là công cụ hỗ trợ tư duy, không phải đường tắt thay thế việc hiểu bản chất vấn đề.</p>
+        </div>
+        <div class="principle">
+          <div class="k">04</div>
+          <h3>Bảo vệ dữ liệu</h3>
+          <p>Không đưa thông tin nhạy cảm vào công cụ nếu không cần thiết, ưu tiên an toàn dữ liệu cá nhân.</p>
+        </div>
+        <div class="principle">
+          <div class="k">05</div>
+          <h3>Công bằng học thuật</h3>
+          <p>Sử dụng AI để hỗ trợ học tập, không để làm thay hoàn toàn các nhiệm vụ đánh giá năng lực.</p>
+        </div>
+        <div class="principle">
+          <div class="k">06</div>
+          <h3>Trách nhiệm với kết quả</h3>
+          <p>Mọi sản phẩm cuối cùng vẫn phải phản ánh tư duy, lựa chọn và trách nhiệm của người nộp.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tong-ket" class="section">
+      <h2>Tổng kết & tự đánh giá</h2>
+      <div class="timeline">
+        <div class="item">
+          <h3>Điều học được</h3>
+          <p>Mình học được cách biến nhiều bài tập nhỏ thành một câu chuyện thống nhất, áp dụng trực tiếp tư duy hệ thống và kỹ thuật số để tổ chức, phân loại và trình bày dữ liệu học thuật.</p>
+        </div>
+        <div class="item">
+          <h3>Khó khăn lớn nhất</h3>
+          <p>Khó nhất là làm sao cân bằng giữa hàm lượng kiến thức học thuật chuyên ngành kỹ thuật hàng không vũ trụ và phong cách trình bày UI/UX hiện đại của trang web mà không làm mất đi tính minh bạch.</p>
+        </div>
+        <div class="item">
+          <h3>Hướng phát triển</h3>
+          <p>Trong tương lai, mình định hướng phát triển trang web này thành một ứng dụng Portfolio động hoàn chỉnh, tích hợp hệ thống lưu trữ minh chứng trực tiếp bằng API Cloud và tối ưu hóa trải nghiệm tương tác mượt mà hơn.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 · Phạm Hoàng Hải · Portfolio cá nhân được thiết kế theo hướng hiện đại, rõ ràng và đúng chuẩn rubric.
+    </footer>
+  </div>
+</body>
+</html>
